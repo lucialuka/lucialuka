@@ -1,148 +1,143 @@
 #!/usr/bin/env python3
-"""Rebuild the profile's self-contained, script-free SVG illustrations."""
+"""Generate Apple-fluid light and dark SVG banners for lucialuka's GitHub profile."""
 
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
-INK = "#25263A"
-LAVENDER = "#8A78D6"
-BLUE = "#72B9D8"
-YELLOW = "#F0C85A"
-CORAL = "#E87B68"
-WHITE = "#FFFDF8"
-MUTED = "#686A83"
-LINE = "#D5D7E8"
+
+THEMES = {
+    "light": {
+        "bg": "#FBFBFD",
+        "card": "#FFFFFF",
+        "subtle": "#F5F5F7",
+        "ink": "#1D1D1F",
+        "muted": "#6E6E73",
+        "border": "#E5E5EA",
+        "accent": "#0066CC",
+        "accent_soft": "#EBF4FF",
+        "emerald": "#178052",
+        "emerald_soft": "#EAF6F0",
+        "indigo": "#4B52B8",
+    },
+    "dark": {
+        "bg": "#0D0E12",
+        "card": "#15161B",
+        "subtle": "#1D1E25",
+        "ink": "#F5F5F7",
+        "muted": "#98989D",
+        "border": "#2A2B33",
+        "accent": "#409CFF",
+        "accent_soft": "#16263A",
+        "emerald": "#34C77B",
+        "emerald_soft": "#122B1E",
+        "indigo": "#838AF0",
+    },
+}
 
 
-def text(x, y, value, size=16, color=WHITE, weight=400, mono=False, extra=""):
-    font = "'SFMono-Regular',Consolas,'Liberation Mono',monospace" if mono else "Arial,Helvetica,sans-serif"
-    return f'<text x="{x}" y="{y}" fill="{color}" font-family="{font}" font-size="{size}" font-weight="{weight}" {extra}>{escape(value)}</text>'
+def text(x, y, val, size=15, fill="#1D1D1F", weight=400, mono=False, extra=""):
+    font = "'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" if mono else "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif"
+    return f'<text x="{x}" y="{y}" fill="{fill}" font-family="{font}" font-size="{size}" font-weight="{weight}" {extra}>{escape(str(val))}</text>'
 
 
-def rect(x, y, w, h, fill, stroke="none", radius=0, extra=""):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}" stroke="{stroke}" {extra}/>'
+def wrap(name, title, desc, w, h, body):
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">\n'
+        f'<title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>\n'
+        f'<style>\n'
+        f'  .flow {{ stroke-dasharray: 8 160; animation: dash 5s linear infinite; }}\n'
+        f'  @keyframes dash {{ to {{ stroke-dashoffset: -168; }} }}\n'
+        f'  @media (prefers-reduced-motion: reduce) {{ .flow {{ animation: none !important; }} }}\n'
+        f'</style>\n'
+        f'{body}\n'
+        f'</svg>\n'
+    )
+    (ASSETS / name).write_text(svg, encoding="utf-8")
 
 
-def line(x1, y1, x2, y2, color=LINE, extra=""):
-    return f'<path d="M{x1} {y1}H{x2}" stroke="{color}" fill="none" {extra}/>' if y1 == y2 else f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{color}" fill="none" {extra}/>'
+def build_hero(mode, t):
+    b = f'<rect x="1" y="1" width="1198" height="398" rx="22" fill="{t["bg"]}" stroke="{t["border"]}"/>\n'
+    # Subtle glass accent gradient card on right
+    b += f'<rect x="708" y="34" width="452" height="330" rx="18" fill="{t["card"]}" stroke="{t["border"]}"/>\n'
+    # Left editorial copy
+    b += text(48, 62, "LUCAS QINGYANG FANG", 12, t["accent"], 600, True, 'letter-spacing="1.4"')
+    b += text(48, 134, "Hardware–Software", 54, t["ink"], 700, extra='letter-spacing="-2.2"')
+    b += text(48, 194, "Co-Design.", 54, t["accent"], 700, extra='letter-spacing="-2.2"')
+    b += text(48, 246, "From PyTorch & CUDA to native NVIDIA SM80 SASS.", 19, t["ink"], 500)
+    b += text(48, 276, "Decentralized ML theory · OpenAssembler · Reproducible systems.", 15, t["muted"])
 
-
-def wrap(name, title, desc, height, body):
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title desc">
-<title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>
-<defs>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#D8D6EA" stroke-width="0.8"/></pattern>
-  <linearGradient id="shade"><stop stop-color="#FFF8DB"/><stop offset="0.58" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F0EEFF"/></linearGradient>
-  <linearGradient id="trace"><stop stop-color="{BLUE}" stop-opacity="0.2"/><stop offset="1" stop-color="{LAVENDER}"/></linearGradient>
-</defs>
-<style>
-  .signal {{ stroke-dasharray: 7 110; animation: travel 7s linear infinite; }}
-  .pulse {{ animation: breathe 5s ease-in-out infinite; }}
-  @keyframes travel {{ to {{ stroke-dashoffset: -234; }} }}
-  @keyframes breathe {{ 0%,100% {{opacity:.4}} 50% {{opacity:1}} }}
-  @media (prefers-reduced-motion: reduce) {{ .signal,.pulse {{ animation: none !important; }} }}
-</style>
-{body}
-</svg>'''
-    (ASSETS / name).write_text(svg + "\n", encoding="utf-8")
-
-
-def hero():
-    b = rect(1, 1, 1198, 454, "url(#shade)", LINE, 18)
-    b += rect(700, 2, 498, 452, "url(#grid)", radius=18)
-    b += text(48, 50, "LF / LUCAS FANG", 16, LAVENDER, 600, True, 'letter-spacing="1.8"')
-    b += text(1150, 50, "ENGINEERING ACROSS LAYERS", 12, MUTED, 400, True, 'text-anchor="end" letter-spacing="1.1"')
-    b += text(46, 160, "From silicon", 76, INK, 700, extra='letter-spacing="-3.5"')
-    b += text(46, 244, "to software.", 76, LAVENDER, 700, extra='letter-spacing="-3.5"')
-    b += text(50, 298, "Hardware–software co-design.", 22, INK)
-    b += text(50, 332, "GPU compilers. AI systems. Ideas made executable.", 17, MUTED)
-    b += line(48, 381, 1152, 381)
-    for x, label, color in [(49, "01 / UNDERSTAND", LAVENDER), (423, "02 / BUILD", BLUE), (797, "03 / MEASURE", CORAL)]:
-        b += text(x, 421, label, 13, color, 500, True, 'letter-spacing="1.7"')
-    # An original circuit illustration, rather than a stock chip icon.
-    for y, d in [(148, "M752 148H815V178H875"), (218, "M752 218H875"), (296, "M780 296H832V258H875")]:
-        b += f'<path d="{d}" stroke="{LINE}" stroke-width="2" fill="none"/>'
-        b += f'<path class="signal" d="{d}" stroke="{BLUE}" stroke-width="2" fill="none"/>'
-    for d in ["M1025 178H1083V143H1144", "M1025 218H1144", "M1025 258H1083V298H1144"]:
-        b += f'<path d="{d}" stroke="{LINE}" stroke-width="2" fill="none"/>'
-        b += f'<path class="signal" d="{d}" stroke="{LAVENDER}" stroke-width="2" fill="none" style="animation-delay:-2s"/>'
-    for x in range(892, 1015, 20):
-        b += line(x, 124, x, 142, MUTED) + line(x, 294, x, 312, MUTED)
-    for y in range(162, 284, 20):
-        b += line(858, y, 875, y, MUTED) + line(1025, y, 1042, y, MUTED)
-    b += rect(875, 142, 150, 152, "#E7E2FA", LAVENDER, 12)
-    b += rect(888, 155, 124, 126, "#FFFDF8", "#C9C2E7", 5)
-    for row in range(4):
-        for col in range(4):
-            b += rect(904 + col * 24, 169 + row * 24, 15, 15, [LAVENDER, BLUE, YELLOW, CORAL][(row + col) % 4], radius=2, extra=f'opacity="{0.55 + ((row + col) % 3) * 0.15}"')
-    b += text(951, 116, "THE MACHINE", 11, MUTED, mono=True, extra='text-anchor="middle" letter-spacing="2"')
-    b += text(950, 342, "OBSERVE → COMPILE → VERIFY", 11, LAVENDER, mono=True, extra='text-anchor="middle"')
-    for x, y in [(752, 148), (752, 218), (780, 296), (1144, 143), (1144, 218), (1144, 298)]:
-        b += f'<circle cx="{x}" cy="{y}" r="4" fill="{CORAL if x > 1000 else BLUE}" class="pulse"/>'
-    wrap("hero.svg", "Lucas Fang — from silicon to software", "Hardware–software co-design, GPU compilers, and AI systems. An animated circuit connects software and a processor.", 456, b)
-
-
-def compiler():
-    b = rect(1, 1, 1198, 346, "#F0EEFF", "#D9D5EF", 14)
-    b += text(40, 39, "01 / GPU COMPILER ENGINEERING", 12, LAVENDER, mono=True, extra='letter-spacing="1.7"')
-    b += text(40, 94, "OpenAssembler", 44, INK, 700, extra='letter-spacing="-1.5"')
-    b += text(1160, 38, "v0.3.0 / SM80 · A100", 12, MUTED, mono=True, extra='text-anchor="end"')
-    b += text(41, 125, "Native SASS, exact contracts, measured kernels.", 17, MUTED)
-    nodes = [(40, 210, "INPUTS", "PTX / CUDA"), (284, 354, "CUSTOM BACKEND", "Select → allocate → schedule"), (672, 200, "TENSOR OPS", "GEMM / softmax / LN"), (906, 254, "HARDWARE", "NVIDIA SM80")]
-    for x, w, label, sub in nodes:
-        b += rect(x, 158, w, 73, WHITE, "#D9D5EF", 7)
-        b += text(x + 17, 184, label, 11, LAVENDER, mono=True, extra='letter-spacing="1.1"')
-        b += text(x + 17, 211, sub, 16, INK)
-    for x1, x2 in [(250, 284), (638, 672), (872, 906)]:
-        b += line(x1, 195, x2, 195, "#C4C0DC", 'stroke-width="2"')
-        b += line(x1, 195, x2, 195, BLUE, 'stroke-width="2" class="signal"')
-        b += f'<path d="M{x2-7} 191l7 4-7 4" fill="none" stroke="{BLUE}"/>'
-    b += line(40, 247, 1160, 247)
-    metrics = [
-        (40, "0.3.0", "Current release", "Native SASS + cubin compiler", LAVENDER),
-        (440, "34 policies", "Exact dispatch", "42 contracts · 8 baseline retentions", CORAL),
-        (840, "1.03–2.46×", "OA baseline range", "Selected contracts · ptxas still leads", "#4D9DBD"),
+    # Bottom minimal pills
+    pills = [
+        (48, 196, "Hardware Engineering"),
+        (256, 174, "Embedded Systems"),
+        (442, 110, "MLOps"),
     ]
-    for x, value, label, sub, color in metrics:
-        b += text(x, 287, value, 34, color, 700, extra='letter-spacing="-1.2"')
-        b += text(x, 317, label, 14, INK)
-        b += text(x, 336, sub, 11, MUTED)
-    wrap("openassembler.svg", "OpenAssembler v0.3.0 — native SM80 compiler", "OpenAssembler v0.3.0 is a native NVIDIA SM80/A100 SASS and cubin compiler with exact shape-aware dispatch, OA-owned model kernels, cooperative FP32 reductions, and measured optimization research. Results are contract-specific and do not establish universal speedups.", 348, b)
+    for px, pw, label in pills:
+        b += f'<rect x="{px}" y="314" width="{pw}" height="34" rx="17" fill="{t["subtle"]}" stroke="{t["border"]}"/>\n'
+        b += text(px + pw / 2, 336, label, 13, t["ink"], 500, extra='text-anchor="middle"')
+
+    # Right stack visualization (3 clean layers)
+    b += text(736, 68, "SYSTEM STACK · SM80", 11, t["muted"], 600, True, 'letter-spacing="1.2"')
+    b += f'<path d="M934 148V286" stroke="{t["border"]}" stroke-width="2" stroke-dasharray="4 4"/>\n'
+    b += f'<path d="M934 148V286" stroke="{t["accent"]}" stroke-width="2.5" class="flow" fill="none"/>\n'
+
+    layers = [
+        (88, "01 · FRONTEND", "PyTorch FX · @kernel · CUDA .cu", t["accent"], t["accent_soft"]),
+        (178, "02 · COMPILER", "Register Alloc · Scoreboards · SM80 ISA", t["indigo"], t["subtle"]),
+        (268, "03 · SILICON", "A100 HMMA · CUDA Graphs · Verified SASS", t["emerald"], t["emerald_soft"]),
+    ]
+    for ly, tag, desc, stroke, tagbg in layers:
+        b += f'<rect x="736" y="{ly}" width="396" height="68" rx="14" fill="{t["bg"]}" stroke="{stroke}" stroke-width="1.3"/>\n'
+        b += f'<rect x="752" y="{ly + 13}" width="118" height="20" rx="10" fill="{tagbg}"/>\n'
+        b += text(762, ly + 27, tag, 10, stroke, 600, True)
+        b += text(752, ly + 52, desc, 14, t["ink"], 600)
+
+    wrap(
+        f"hero-{mode}.svg",
+        "Lucas Fang — Hardware-Software Co-Design",
+        "Clean stacked diagram showing PyTorch/CUDA frontends, OpenAssembler SM80 compiler, and NVIDIA A100 silicon.",
+        1200,
+        400,
+        b,
+    )
 
 
-def grand_tool():
-    bg = "#FFF8DB"
-    dark = INK
-    muted = "#64677E"
-    border = "#E4DDBD"
-    b = rect(1, 1, 1198, 346, bg, border, 14)
-    b += text(40, 39, "02 / AI PRODUCT SYSTEMS", 12, "#6E5DB8", mono=True, extra='letter-spacing="1.7"')
-    b += text(40, 94, "Grand Tool", 44, dark, 700, extra='letter-spacing="-1.5"')
-    b += text(1160, 38, "PROMPT → DESIGN → DEMO", 12, muted, mono=True, extra='text-anchor="end"')
-    b += text(41, 125, "An inspectable workflow from an idea to an implementable interface.", 17, muted)
-    for i, (label, sub) in enumerate([("Prompt", "+ context"), ("Blueprint", "structured UI plan"), ("Design", "Pencil MCP"), ("Review", "human checkpoint"), ("Demo", "HTML / React")]):
-        x = 40 + i * 232
-        fill = "#8978D2" if i == 3 else "#FFFFFF"
-        b += rect(x, 163, 192, 82, fill, border if i != 3 else dark, 8)
-        b += text(x + 17, 188, f"0{i + 1}", 11, YELLOW if i == 3 else LAVENDER, mono=True)
-        b += text(x + 17, 214, label, 22, WHITE if i == 3 else dark, 700)
-        b += text(x + 17, 232, sub, 11, WHITE if i == 3 else muted)
-        if i < 4:
-            b += line(x + 192, 203, x + 231, 203, "#D0C8EA", 'stroke-width="2"')
-            b += line(x + 192, 203, x + 231, 203, "#8978D2", 'class="signal" stroke-width="2"')
-            b += f'<path d="M{x+223} 199l7 4-7 4" fill="none" stroke="#8978D2"/>'
-    b += line(40, 272, 1160, 272, border)
-    for x, title, sub in [(40, "MCP-first", "Native design-tool integration"), (440, "Artifact-driven", "State, exports, screenshots & review"), (840, "Local by design", "Python control plane · demo UI")]:
-        b += text(x, 306, title, 20, dark, 700)
-        b += text(x, 330, sub, 13, muted)
-    wrap("grand-tool.svg", "Grand Tool — prompt to design to demo", "A local AI UI design workflow. Prompt and context become a blueprint, then a Pencil MCP design, a review with a human checkpoint, and an HTML or React demo. The diagram is conceptual, not a product screenshot.", 348, b)
+def build_openassembler(mode, t):
+    b = f'<rect x="1" y="1" width="1198" height="338" rx="22" fill="{t["card"]}" stroke="{t["border"]}"/>\n'
+    b += f'<rect x="40" y="32" width="176" height="26" rx="13" fill="{t["accent_soft"]}"/>\n'
+    b += text(54, 49, "PRIMARY PROJECT · v0.4.0", 11, t["accent"], 600, True)
+    b += text(1160, 49, "SM80 / A100 · APACHE 2.0", 11, t["muted"], 500, True, 'text-anchor="end"')
+
+    b += text(40, 102, "OpenAssembler", 42, t["ink"], 700, extra='letter-spacing="-1.6"')
+    b += text(40, 134, "Native NVIDIA SASS & cubin compiler for PyTorch models, @kernel Python, CUDA C++, and PTX.", 16, t["muted"])
+
+    # 3 metric tiles
+    tiles = [
+        (40, "1.3–5.0×", "vs. TorchInductor", "19 of 20 passing A100 runs (Dec 2)", t["emerald"]),
+        (420, "52 µs", "Forward Host Enqueue", "Down from 429 µs via CUDA graphs", t["accent"]),
+        (800, "5,461", "Tests Passing", "Zero Triton / Inductor / cuBLAS fallback", t["ink"]),
+    ]
+    for tx, val, title, sub, col in tiles:
+        b += f'<rect x="{tx}" y="168" width="360" height="132" rx="16" fill="{t["subtle"]}" stroke="{t["border"]}"/>\n'
+        b += text(tx + 22, 222, val, 36, col, 700, extra='letter-spacing="-1.2"')
+        b += text(tx + 22, 254, title, 14, t["ink"], 600)
+        b += text(tx + 22, 277, sub, 12, t["muted"])
+
+    wrap(
+        f"openassembler-{mode}.svg",
+        "OpenAssembler v0.4.0 — Native SM80 SASS Compiler",
+        "Summary metrics for OpenAssembler v0.4.0 on A100: 1.3-5.0x vs Inductor in 19/20 passing cases, 52 us forward enqueue, 5,461 passing tests.",
+        1200,
+        340,
+        b,
+    )
 
 
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
-    hero()
-    compiler()
-    grand_tool()
-    print("Generated hero.svg, openassembler.svg, grand-tool.svg")
+    for mode, palette in THEMES.items():
+        build_hero(mode, palette)
+        build_openassembler(mode, palette)
+    print("Generated hero-light.svg, hero-dark.svg, openassembler-light.svg, openassembler-dark.svg")
