@@ -46,11 +46,6 @@ def wrap(name, title, desc, w, h, body):
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">\n'
         f'<title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>\n'
-        f'<style>\n'
-        f'  .flow {{ stroke-dasharray: 8 160; animation: dash 5s linear infinite; }}\n'
-        f'  @keyframes dash {{ to {{ stroke-dashoffset: -168; }} }}\n'
-        f'  @media (prefers-reduced-motion: reduce) {{ .flow {{ animation: none !important; }} }}\n'
-        f'</style>\n'
         f'{body}\n'
         f'</svg>\n'
     )
@@ -58,48 +53,78 @@ def wrap(name, title, desc, w, h, body):
 
 
 def build_hero(mode, t):
-    b = f'<rect x="1" y="1" width="1198" height="398" rx="22" fill="{t["bg"]}" stroke="{t["border"]}"/>\n'
-    # Subtle glass accent gradient card on right
-    b += f'<rect x="708" y="34" width="452" height="330" rx="18" fill="{t["card"]}" stroke="{t["border"]}"/>\n'
-    # Left editorial copy
-    b += text(48, 62, "LUCAS QINGYANG FANG", 12, t["accent"], 600, True, 'letter-spacing="1.4"')
-    b += text(48, 134, "Hardware–Software", 54, t["ink"], 700, extra='letter-spacing="-2.2"')
-    b += text(48, 194, "Co-Design.", 54, t["accent"], 700, extra='letter-spacing="-2.2"')
-    b += text(48, 246, "From PyTorch & CUDA to native NVIDIA SM80 SASS.", 19, t["ink"], 500)
-    b += text(48, 276, "Decentralized ML theory · OpenAssembler · Reproducible systems.", 15, t["muted"])
+    # A quiet editorial hero with an abstract, static glass-and-fluid illustration.
+    b = f'<defs><linearGradient id="fluid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{t["accent"]}"/><stop offset=".52" stop-color="{t["indigo"]}"/><stop offset="1" stop-color="{t["emerald"]}"/></linearGradient><radialGradient id="glow"><stop stop-color="{t["accent"]}" stop-opacity=".30"/><stop offset="1" stop-color="{t["accent"]}" stop-opacity="0"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="25"/></filter></defs>\n'
+    b += f'<rect x="1" y="1" width="1198" height="438" rx="24" fill="{t["bg"]}" stroke="{t["border"]}"/>\n'
+    b += f'<ellipse cx="960" cy="225" rx="245" ry="188" fill="url(#glow)"/>\n'
+    b += f'<circle cx="1005" cy="198" r="112" fill="{t["indigo"]}" opacity=".18" filter="url(#blur)"/>\n'
+    b += f'<path d="M794 281C779 220 817 128 887 112c67-15 80 34 128 25 51-10 89-79 148-52 69 32 79 135 30 203-45 63-111 42-167 91-52 44-121 48-178 18-48-26-39-79-54-116Z" fill="url(#fluid)" opacity=".34"/>\n'
+    b += f'<path d="M838 271c-2-45 27-89 65-105 45-19 67 8 104-2 45-12 75-57 112-34 39 24 42 87 13 128-26 38-70 41-107 71-44 35-98 46-142 24-30-15-44-47-45-82Z" fill="{t["card"]}" opacity=".50"/>\n'
+    b += f'<path d="M856 193c47-52 95-25 145-42 50-17 91-58 133-36" fill="none" stroke="{t["card"]}" stroke-width="2" opacity=".82"/>\n'
+    b += f'<path d="M826 282c48 38 88 27 130 9 49-22 89-14 143 18" fill="none" stroke="{t["card"]}" stroke-width="2" opacity=".62"/>\n'
+    b += f'<circle cx="905" cy="151" r="6" fill="{t["card"]}" opacity=".85"/><circle cx="1107" cy="295" r="4" fill="{t["card"]}" opacity=".8"/>\n'
 
-    # Bottom minimal pills
-    pills = [
-        (48, 196, "Hardware Engineering"),
-        (256, 174, "Embedded Systems"),
-        (442, 110, "MLOps"),
-    ]
-    for px, pw, label in pills:
-        b += f'<rect x="{px}" y="314" width="{pw}" height="34" rx="17" fill="{t["subtle"]}" stroke="{t["border"]}"/>\n'
-        b += text(px + pw / 2, 336, label, 13, t["ink"], 500, extra='text-anchor="middle"')
-
-    # Right stack visualization (3 clean layers)
-    b += text(736, 68, "SYSTEM STACK · SM80", 11, t["muted"], 600, True, 'letter-spacing="1.2"')
-    b += f'<path d="M934 148V286" stroke="{t["border"]}" stroke-width="2" stroke-dasharray="4 4"/>\n'
-    b += f'<path d="M934 148V286" stroke="{t["accent"]}" stroke-width="2.5" class="flow" fill="none"/>\n'
-
-    layers = [
-        (88, "01 · FRONTEND", "PyTorch FX · @kernel · CUDA .cu", t["accent"], t["accent_soft"]),
-        (178, "02 · COMPILER", "Register Alloc · Scoreboards · SM80 ISA", t["indigo"], t["subtle"]),
-        (268, "03 · SILICON", "A100 HMMA · CUDA Graphs · Verified SASS", t["emerald"], t["emerald_soft"]),
-    ]
-    for ly, tag, desc, stroke, tagbg in layers:
-        b += f'<rect x="736" y="{ly}" width="396" height="68" rx="14" fill="{t["bg"]}" stroke="{stroke}" stroke-width="1.3"/>\n'
-        b += f'<rect x="752" y="{ly + 13}" width="118" height="20" rx="10" fill="{tagbg}"/>\n'
-        b += text(762, ly + 27, tag, 10, stroke, 600, True)
-        b += text(752, ly + 52, desc, 14, t["ink"], 600)
+    b += text(54, 59, "QINGYANG (LUCAS) FANG", 12, t["accent"], 600, True, 'letter-spacing="1.5"')
+    b += text(54, 137, "Hardware–Software", 50, t["ink"], 700, extra='letter-spacing="-2"')
+    b += text(54, 193, "Co-Design", 50, t["accent"], 700, extra='letter-spacing="-2"')
+    b += text(54, 241, "An electrical and computer engineering student building across", 17, t["ink"], 500)
+    b += text(54, 267, "software, AI infrastructure, low-level systems and hardware.", 17, t["ink"], 500)
+    b += text(54, 316, "Interested in MLOps, RTL, IC, ASIC/FPGA and power electronics.", 16, t["muted"])
+    b += text(54, 344, "I’ve also worked on ML and cryptography research.", 16, t["muted"])
+    b += f'<path d="M54 384H638" stroke="{t["border"]}"/>\n'
+    b += text(54, 411, "SOFTWARE", 10, t["muted"], 600, True, 'letter-spacing="1.2"')
+    b += text(242, 411, "AI SYSTEMS", 10, t["muted"], 600, True, 'letter-spacing="1.2"')
+    b += text(430, 411, "HARDWARE", 10, t["muted"], 600, True, 'letter-spacing="1.2"')
 
     wrap(
         f"hero-{mode}.svg",
         "Lucas Fang — Hardware-Software Co-Design",
-        "Clean stacked diagram showing PyTorch/CUDA frontends, OpenAssembler SM80 compiler, and NVIDIA A100 silicon.",
+        "Hardware-software co-design student interested in MLOps, RTL, IC, ASIC/FPGA, power electronics, and ML and cryptography research.",
         1200,
-        400,
+        440,
+        b,
+    )
+
+
+def build_interests(mode, t):
+    b = f'<defs><linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{t["accent"]}"/><stop offset="1" stop-color="{t["indigo"]}"/></linearGradient><linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{t["emerald"]}"/><stop offset="1" stop-color="{t["accent"]}"/></linearGradient></defs>\n'
+    b += f'<rect x="1" y="1" width="1198" height="348" rx="22" fill="{t["bg"]}" stroke="{t["border"]}"/>\n'
+    b += text(40, 44, "AREAS I EXPLORE", 11, t["accent"], 600, True, 'letter-spacing="1.4"')
+    b += text(40, 82, "Interests across engineering and research.", 27, t["ink"], 600, extra='letter-spacing="-.8"')
+    b += text(1160, 79, "SOFTWARE  ·  SILICON  ·  ENERGY  ·  RESEARCH", 10, t["muted"], 500, True, 'text-anchor="end" letter-spacing=".7"')
+
+    cards = [
+        (40, "AI OPERATIONS", "MLOps", ("Reliable machine learning", "systems.")),
+        (320, "DIGITAL DESIGN", "RTL · IC", ("RTL and integrated circuit", "design.")),
+        (600, "COMPUTE", "ASIC / FPGA", ("Custom silicon and", "reconfigurable hardware.")),
+        (880, "ENERGY + RESEARCH", "Power electronics", ("ML and cryptography", "research.")),
+    ]
+    for i, (x, eyebrow, title, desc) in enumerate(cards):
+        accent = t["accent"] if i in (0, 2) else t["emerald"]
+        tint = t["accent_soft"] if i in (0, 2) else t["emerald_soft"]
+        b += f'<rect x="{x}" y="112" width="260" height="198" rx="18" fill="{t["card"]}" stroke="{t["border"]}"/>\n'
+        b += f'<circle cx="{x+220}" cy="151" r="40" fill="{tint}"/>\n'
+        if i == 0:
+            b += f'<path d="M{x+196} 152c12-20 24 20 36 0s24 20 36 0" fill="none" stroke="url(#spectrum)" stroke-width="3" stroke-linecap="round"/>\n'
+        elif i == 1:
+            b += f'<path d="M{x+202} 138v26m12-38v38m12-30v24m12-17v17" stroke="{accent}" stroke-width="3" stroke-linecap="round"/><circle cx="{x+226}" cy="151" r="28" fill="none" stroke="{accent}" stroke-opacity=".26"/>\n'
+        elif i == 2:
+            b += f'<path d="M{x+199} 163v-23h17v23h18v-34h17v34h11" fill="none" stroke="url(#warm)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>\n'
+        else:
+            b += f'<path d="M{x+195} 158c10-20 19-20 29 0s19 20 29 0" fill="none" stroke="{accent}" stroke-width="3" stroke-linecap="round"/><circle cx="{x+224}" cy="151" r="27" fill="none" stroke="{accent}" stroke-opacity=".24"/>\n'
+        b += text(x + 18, 148, eyebrow, 10, accent, 600, True, 'letter-spacing=".7"')
+        b += text(x + 18, 209, title, 23, t["ink"], 600, extra='letter-spacing="-.5"')
+        b += text(x + 18, 242, desc[0], 12, t["muted"], 400)
+        b += text(x + 18, 260, desc[1], 12, t["muted"], 400)
+        b += f'<path d="M{x+18} 278H{x+242}" stroke="{t["border"]}"/>\n'
+        b += f'<circle cx="{x+224}" cy="294" r="3" fill="{accent}" opacity=".7"/>\n'
+
+    wrap(
+        f"interests-{mode}.svg",
+        "Lucas Fang — areas of exploration",
+        "Apple-fluid overview of interests across MLOps, RTL and IC design, ASIC and FPGA, power electronics, machine learning research, and cryptography research.",
+        1200,
+        350,
         b,
     )
 
@@ -140,4 +165,5 @@ if __name__ == "__main__":
     for mode, palette in THEMES.items():
         build_hero(mode, palette)
         build_openassembler(mode, palette)
-    print("Generated hero-light.svg, hero-dark.svg, openassembler-light.svg, openassembler-dark.svg")
+        build_interests(mode, palette)
+    print("Generated hero, OpenAssembler, and interests light/dark SVGs")

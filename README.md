@@ -3,13 +3,16 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Lucas Qingyang Fang — Hardware–Software Co-Design" src="./assets/hero-light.svg" width="100%" />
+    <img alt="Lucas Fang — Hardware–Software Co-Design, with interests in MLOps, RTL, IC, ASIC/FPGA, power electronics, and ML and cryptography research." src="./assets/hero-light.svg" width="100%" />
   </picture>
 </p>
 
 <h1 align="center">Lucas Fang (Qingyang Fang)</h1>
 <p align="center">
-  <b>Hardware–Software Co-Design Engineer · GPU Compilers · Decentralized ML</b>
+  <b>Hardware–Software Co-Design</b>
+</p>
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=lucialuka&amp;label=Profile%20views&amp;color=0066CC&amp;style=flat" alt="GitHub profile views counter" />
 </p>
 <p align="center">
   <a href="https://lucialuka.github.io/">Website</a> &nbsp;·&nbsp;
@@ -22,10 +25,19 @@
 <hr/>
 
 <p>
-  I build rigorous hardware–software systems across machine learning, electronics, and software. I created <a href="https://github.com/lucialuka/OpenAssembler"><strong>OpenAssembler</strong></a>, an open-source NVIDIA Python, CUDA C/C++, and PTX to native SASS compiler, and worked at the <strong>UCSC Inter-Networking Research Group</strong> engineering data pipelines to tighten convergence in decentralized peer-to-peer learning.
+  I’m an electrical and computer engineering student who enjoys building across the software stack, from full-stack applications and AI infrastructure to low-level systems and hardware. I’m interested in MLOps, RTL, IC, ASIC/FPGA, and power electronics. I’ve also worked on ML and cryptography research.
 </p>
 <p>
-  <strong>Focus areas:</strong> Hardware Engineering · Embedded Systems · MLOps · GPU Architecture (SM80) · Bilingual (English &amp; Chinese).
+  <strong>Focus:</strong> Hardware–software co-design · MLOps · RTL · IC · ASIC/FPGA · Power electronics.
+</p>
+
+<h2>Areas I Explore</h2>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/interests-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/interests-light.svg" />
+    <img alt="Apple-fluid overview of interests spanning MLOps, RTL and IC design, ASIC and FPGA, power electronics, and ML and cryptography research." src="./assets/interests-light.svg" width="100%" />
+  </picture>
 </p>
 
 <p><a id="openassembler"></a></p>
@@ -134,19 +146,6 @@
     </tr>
   </tbody>
 </table>
-
-<p><a id="activity"></a></p>
-<h2>Public GitHub Activity</h2>
-<p>
-  <a href="https://github.com/lucialuka?tab=overview">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?refresh=20261207T005330Z" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg?refresh=20261207T005330Z" />
-      <img alt="Lucas Fang public GitHub activity: original repositories, stars, followers, contribution calendar, and language distribution." src="./assets/activity-light.svg?refresh=20261207T005330Z" width="100%" />
-    </picture>
-  </a>
-</p>
-<p><sub>Automatically refreshed every six hours via GitHub Actions. Totals exclude forks; language shares reflect public source bytes.</sub></p>
 
 <p><a id="connect"></a></p>
 <h2>Connect</h2>
