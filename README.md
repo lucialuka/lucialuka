@@ -130,7 +130,7 @@
   <tbody>
     <tr>
       <td><em>Turning Experience into Better Decisions: Test-Time Evolution for LLM Agents</em></td>
-      <td><a href="https://openreview.net/profile?id=~Lucas_Qingyang_Fang1">NeurIPS 2026 Workshop (PALM) ↗</a></td>
+      <td><a href="https://openreview.net/forum?id=FAZM1G8JJZ&referrer=%5Bthe%20profile%20of%20Lucas%20Qingyang%20Fang%5D(%2Fprofile%3Fid%3D~Lucas_Qingyang_Fang1)">NeurIPS 2026 Workshop (PALM) ↗</a></td>
     </tr>
     <tr>
       <td><em>Convergence Theory of Knowledge Distillation in Asynchronous P2P Gossip Learning Network</em></td>
@@ -138,7 +138,7 @@
     </tr>
     <tr>
       <td><em>Predictive Memory Localization: Forecasting Selective Intervention Paths from Internal Signals</em></td>
-      <td><a href="https://scholar.google.com/citations?user=5snMbcMAAAAJ&amp;hl=en">arXiv Preprint · Scholar ↗</a></td>
+      <td><a href="https://arxiv.org/pdf/2608.12892">arXiv:2608.12892 ↗</a></td>
     </tr>
     <tr>
       <td><em>Data Leakages in Lattice Based Cryptography System from Discrete Gaussian Distribution</em></td>
@@ -151,7 +151,7 @@
 <h2>Connect</h2>
 <p>
   Open to hardware–software co-design and full-stack software engineering.<br/>
-  <strong><a href="https://www.linkedin.com/in/Qingyang-Lucas-Fang/">LinkedIn (Qingyang-Lucas-Fang) ↗</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://www.linkedin.com/in/qingyang-f-0320563a3/">LinkedIn (Qingyang-Lucas-Fang) ↗</a></strong> &nbsp;·&nbsp;
   <strong><a href="https://github.com/lucialuka">GitHub (lucialuka) ↗</a></strong> &nbsp;·&nbsp;
   <strong><a href="mailto:LucasFang2@outlook.com">Email (LucasFang2@outlook.com) ↗</a></strong> &nbsp;·&nbsp;
   <strong><a href="https://lucialuka.github.io/">Website ↗</a></strong> &nbsp;·&nbsp;
